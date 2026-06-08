@@ -1,0 +1,69 @@
+# Minimal Doxyfile for sipm-characterisation — overrides only; everything else
+# is doxygen's defaults (run `doxygen -g` somewhere to see the full set).
+# Designed for the GitHub Pages workflow in .github/workflows/docs.yml: HTML is
+# emitted directly into docs/_site/ so the deploy step can upload it verbatim.
+
+# ---- Project metadata ---------------------------------------------
+PROJECT_NAME           = "sipm-characterisation"
+PROJECT_NUMBER         = "0.1.0"
+PROJECT_BRIEF          = "SiPM characterisation for ePIC — IV/DCR/gain, laser, readout, irradiation"
+
+# ---- Inputs / outputs ---------------------------------------------
+# ROOT macros (.C) and headers, plus the Geant4 C++ (.cc/.hh) and the Keithley
+# DAQ Python. Archive/, Data/ and build artifacts are excluded.
+INPUT                  = README.md \
+                         source \
+                         utils \
+                         macros \
+                         scripts \
+                         laser \
+                         readout \
+                         daq \
+                         irradiation \
+                         slewrate
+RECURSIVE              = YES
+FILE_PATTERNS          = *.C *.h *.hh *.cc *.cpp *.cxx *.hpp *.py *.md
+EXCLUDE                = Archive Data build .git .claude .github docs/_site
+EXCLUDE_PATTERNS       = */build/* */Data/*
+USE_MDFILE_AS_MAINPAGE = README.md
+
+OUTPUT_DIRECTORY       = docs/_site
+HTML_OUTPUT            = .
+GENERATE_LATEX         = NO
+
+# ROOT macros are .C (C++); make sure doxygen parses them as C++, and treat
+# headerless .C macros as implementation, not as C.
+EXTENSION_MAPPING      = C=C++
+OPTIMIZE_OUTPUT_FOR_C  = NO
+
+# ---- Extraction policy --------------------------------------------
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+JAVADOC_AUTOBRIEF      = YES
+QT_AUTOBRIEF           = YES
+MARKDOWN_SUPPORT       = YES
+# Use GitHub-style anchor IDs so README ToC links resolve.
+MARKDOWN_ID_STYLE      = GITHUB
+
+# ---- Diagnostics --------------------------------------------------
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = NO
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = NO
+
+# ---- Graphs (requires graphviz) -----------------------------------
+HAVE_DOT               = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+CALL_GRAPH             = NO
+CALLER_GRAPH           = NO
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = NO
+
+# ---- HTML look ----------------------------------------------------
+HTML_COLORSTYLE        = AUTO_LIGHT
+GENERATE_TREEVIEW      = YES
+DISABLE_INDEX          = NO
+FULL_SIDEBAR           = NO

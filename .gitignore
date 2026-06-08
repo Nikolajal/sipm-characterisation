@@ -43,3 +43,6 @@ CMakeFiles/
 
 # --- Local archive of legacy repos (preserved on disk only) ---
 Archive/
+
+# --- Doxygen build output ---
+docs/_site/
