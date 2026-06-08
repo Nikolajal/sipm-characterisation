@@ -31,7 +31,7 @@ ky.read_config()
 ######################
 
 Vscan = [-20.]
-ky.source_config(Vscan = Vscan)
+ky.source_measure_config(Vscan = Vscan)
 ky.trigger_config(Twait = 0., Tstep = 0., Tmeas = 300., Nmeas = 'INF')
 
 ### continuous scan

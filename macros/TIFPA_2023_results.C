@@ -144,22 +144,22 @@ void TIFPA_2023_results(std::string outfile_name = "out.root")
 
   //  --- --- --- --- OV damage current @4V offline direct annealing
   //  Canvas set-up
-  TCanvas *ov_current_online_annealing = new TCanvas("", "", 800, 800);
+  TCanvas *ov_current_offline_annealing = new TCanvas("", "", 800, 800);
   gStyle->SetOptStat(0);
   gPad->SetLogy();
   gPad->SetGridy();
   gPad->SetMargin(0.15, 0.05, 0.15, 0.05);
   //  Frame
-  TH1F *h_frame_online_ann = new TH1F("h_frame", ";;Ratio of damage current @ 4 ov.", 4, 0, 4);
-  h_frame_online_ann->SetMinimum(0.005);
-  h_frame_online_ann->SetMaximum(5.);
-  h_frame_online_ann->GetXaxis()->SetBinLabel(1, "#it{p}-irradiated");
-  h_frame_online_ann->GetXaxis()->SetBinLabel(2, "#splitline{150h 150C}{oven ann.}");
-  h_frame_online_ann->GetXaxis()->SetBinLabel(3, "#splitline{30m x9 175C}{on. fwd. ann.}");
-  h_frame_online_ann->GetXaxis()->SetBinLabel(4, "#splitline{30m x9 175C}{on. rev. ann.}");
-  h_frame_online_ann->GetXaxis()->SetLabelSize(0.04);
-  h_frame_online_ann->Draw();
+  TH1F *h_frame_offline_ann = new TH1F("h_frame_offline", ";;Ratio of damage current @ 4 ov.", 4, 0, 4);
+  h_frame_offline_ann->SetMinimum(0.005);
+  h_frame_offline_ann->SetMaximum(5.);
+  h_frame_offline_ann->GetXaxis()->SetBinLabel(1, "#it{p}-irradiated");
+  h_frame_offline_ann->GetXaxis()->SetBinLabel(2, "#splitline{150h 150C}{oven ann.}");
+  h_frame_offline_ann->GetXaxis()->SetBinLabel(3, "#splitline{30m x9 175C}{on. fwd. ann.}");
+  h_frame_offline_ann->GetXaxis()->SetBinLabel(4, "#splitline{30m x9 175C}{on. rev. ann.}");
+  h_frame_offline_ann->GetXaxis()->SetLabelSize(0.04);
+  h_frame_offline_ann->Draw();
 
-  //  
+  //
 
 }

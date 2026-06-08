@@ -198,7 +198,7 @@ def source_measure_config(Vscan, Ilim = 25.e-6, reverse = False, Vsmart = None, 
         send('SENS:CONF:LIST:STOR \"MEASURE_CONFIG\"')
 
     if (verbose):
-        query_source_config(name)
+        query_source_config('SOURCE_CONFIG')
         
 def query_source_config(name):
     send('SOUR:CONF:LIST:SIZE? \"{name}\"'.format(name = name))

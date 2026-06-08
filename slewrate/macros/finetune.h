@@ -50,22 +50,6 @@ namespace alcor
   };
 }
 
-std::map<int, std::array<float, 2>> get_guesstimate_correction_from_pulser(Tree *data_tree, alcor::t_hit &current_hit, std::vector<int> cindex_target = {0, 1, 2, 3})
-{
-  //  Run on data tree
-  std::map<int, std::pair<int, std::vector<alcor::t_hit>>> calibration_map;
-  std::map<int, std::array<float, 2>> result_map;
-  for (int iev = 0; iev < nev; ++iev)
-  {
-    data_tree->GetEntry(iev);
-    auto current_cindex = current_hit.tdc + current_hit.channel * 4 + ((int)(current_hit.fifo / 4)) * 4 * 32;
-    if (!std::find(cindex_target.begin(), cindex_target.end(), current_cindex) != cindex_target.end())
-      continue;
-    calibration_map[current_cindex].push_back({iev, current_hit});
-  }
-  return result_map;
-}
-
 void alcor::finecalibration::calculate_correction_from_pulser(std::string filename, std::string device, int cindex)
 {
   //  Load pulsed signals from data file

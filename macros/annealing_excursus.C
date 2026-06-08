@@ -63,7 +63,7 @@ void annealing_excursus(std::string data_dir = "./Data/", std::string outfile = 
       //  Find min and max of X-axis of all graphs
       std::vector<std::pair<float, float>> graphs_min_max;
       for (auto [current_temperature, all_graphs] : all_temps)
-        graphs_min_max.push_back(all_graphs[0]->GetPointX(0), all_graphs[0]->GetPointX(all_graphs[0]->GetN() - 1));
+        graphs_min_max.push_back({all_graphs[0]->GetPointX(0), all_graphs[0]->GetPointX(all_graphs[0]->GetN() - 1)});
       //  Find the points to set the TPads
       auto absolute_max = 0.;
       auto current_max = 0.;
