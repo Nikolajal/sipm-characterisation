@@ -8,7 +8,9 @@ project(sipm
 # ---------------------------------------------------------------------------
 # Standard / output
 # ---------------------------------------------------------------------------
-set(CMAKE_CXX_STANDARD 17)
+# C++20 is required by MIST v1.0.0 (std::floating_point / std::numbers /
+# std::format), pulled in via mist::mist and mist::hep.
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -36,10 +38,10 @@ include(FetchContent)
 
 FetchContent_Declare(mist
     GIT_REPOSITORY https://github.com/Nikolajal/mist
-    GIT_TAG        main)        # TODO: pin to a tag / SHA once mist cuts one
+    GIT_TAG        v1.0.0)      # pinned to the first stable mist release
 FetchContent_Declare(mist-hep
     GIT_REPOSITORY https://github.com/Nikolajal/mist-hep
-    GIT_TAG        main)        # TODO: pin to a tag / SHA
+    GIT_TAG        v1.0.0)      # sibling release, cut alongside mist v1.0.0
 # Order matters: mist-hep detects an already-present mist::mist target.
 FetchContent_MakeAvailable(mist mist-hep)
 
