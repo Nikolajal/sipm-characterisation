@@ -1,0 +1,35 @@
+# --- Build / compiled output ---
+*.d
+*.slo
+*.lo
+*.o
+*.obj
+*.gch
+*.pch
+*.so
+*.dylib
+*.dll
+*.mod
+*.smod
+*.lai
+*.la
+*.a
+*.lib
+*.exe
+*.out
+*.app
+
+# --- Editor / OS junk ---
+.DS_Store
+.vscode/
+.idea/
+*~
+*.swp
+
+# --- Data (large, kept outside git) ---
+Data
+data_2021/
+*.root
+
+# --- Local archive of legacy repos (preserved on disk only) ---
+Archive/

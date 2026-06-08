@@ -1,0 +1,63 @@
+ --- welcome to ALCOR nano-readout 
+ --- rollover period / frequency: 102.4 us / 9.76562 kHz 
+ --- opening output file: /home/eic/DATA/2025-slewrate/actual/latest/subruns/20241226-221011/raw/alcdaq.fifo_3.dat
+ --- waiting for start of run 
+ --- start of run 
+ --- serving till end of run 
+ --- waiting for spill 
+ --- start of spill 
+ --- end of spill 
+ n_polls: 111 max_occupancy: 1040 integrated_bytes: 13612
+ --- start decoding spill 
+ --- spill decode succesfull: 1253 rollovers | 2146 hits | 16725.5 hits/s
+ --- decode executed: 0 ms
+ --- start of spill 
+ --- end of spill 
+ n_polls: 114 max_occupancy: 1061 integrated_bytes: 13776
+ --- start decoding spill 
+ --- spill decode succesfull: 1270 rollovers | 2170 hits | 16686.1 hits/s
+ --- decode executed: 0 ms
+ --- start of spill 
+ --- end of spill 
+ n_polls: 114 max_occupancy: 1050 integrated_bytes: 14012
+ --- start decoding spill 
+ --- spill decode succesfull: 1274 rollovers | 2225 hits | 17055.3 hits/s
+ --- decode executed: 0 ms
+ --- start of spill 
+ --- end of spill 
+ n_polls: 112 max_occupancy: 1049 integrated_bytes: 13372
+ --- start decoding spill 
+ --- spill decode succesfull: 1248 rollovers | 2091 hits | 16362.1 hits/s
+ --- decode executed: 0 ms
+ --- start of spill 
+ --- end of spill 
+ n_polls: 112 max_occupancy: 1052 integrated_bytes: 13916
+ --- start decoding spill 
+ --- spill decode succesfull: 1253 rollovers | 2222 hits | 17317.8 hits/s
+ --- decode executed: 0 ms
+ --- start of spill 
+ --- end of spill 
+ n_polls: 113 max_occupancy: 1057 integrated_bytes: 14104
+ --- start decoding spill 
+ --- spill decode succesfull: 1258 rollovers | 2264 hits | 17575 hits/s
+ --- decode executed: 1 ms
+ --- start of spill 
+ --- end of spill 
+ n_polls: 113 max_occupancy: 1061 integrated_bytes: 14156
+ --- start decoding spill 
+ --- spill decode succesfull: 1264 rollovers | 2271 hits | 17545.7 hits/s
+ --- decode executed: 0 ms
+ --- start of spill 
+ --- end of spill 
+ n_polls: 112 max_occupancy: 1037 integrated_bytes: 14032
+ --- start decoding spill 
+ --- spill decode succesfull: 1257 rollovers | 2247 hits | 17456.9 hits/s
+ --- decode executed: 0 ms
+ --- start of spill 
+ --- end of spill 
+ n_polls: 111 max_occupancy: 1050 integrated_bytes: 13988
+ --- start decoding spill 
+ --- spill decode succesfull: 1249 rollovers | 2244 hits | 17545.3 hits/s
+ --- decode executed: 0 ms
+ --- end of run 
+ --- output file closed: /home/eic/DATA/2025-slewrate/actual/latest/subruns/20241226-221011/raw/alcdaq.fifo_3.dat

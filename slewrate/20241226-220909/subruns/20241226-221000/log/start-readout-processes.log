@@ -1,0 +1,12 @@
+ --- new run started: 20241226-221000 
+ --- running from: /home/eic/DATA/2025-slewrate/actual/latest/subruns/20241226-221000 
+ --- ctrl-readout options: --connection /au/etc/connection.ch.8.xml --usleep 1000 --filter 15 --nspill 10000 
+ --- nano-readout options: --connection /au/etc/connection.ch.8.xml --usleep 1000 --staging 10485760 --occupancy 1024 --clock 320 --decode --output /home/eic/DATA/2025-slewrate/actual/latest/subruns/20241226-221000/raw/alcdaq 
+ --- started ctrl-readout process 
+ --- started nano-readout process: chip 0, lane 0 
+ --- started nano-readout process: chip 0, lane 1 
+ --- started nano-readout process: chip 0, lane 2 
+ --- started nano-readout process: chip 0, lane 3 
+ --- started nano-readout process: chip 1, lane 0 
+ --- waiting for processes to complete 
+ --- done 

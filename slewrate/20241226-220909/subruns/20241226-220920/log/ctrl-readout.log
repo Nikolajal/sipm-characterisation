@@ -1,0 +1,49 @@
+ --- welcome to ALCOR ctrl-readout 
+ --- waiting for start of run 
+ --- setting run mode: 0x19
+ --- start of run detected 
+ --- ALCOR reset process 
+ --- setting run mode: 0x0
+ --- calling system: /home/eic/alcor/alcor-utils/control/alcorInit.sh 666 /tmp > /dev/null
+ --- setting ALCOR filter mode: 0xf
+ --- setting run mode: 0x19
+ --- serving till end of run 
+ --- setting run mode: 0x1b
+ --- start of spill detected 
+ --- setting run mode: 0x19
+ --- end of spill detected 
+ --- setting run mode: 0x1b
+ --- start of spill detected 
+ --- setting run mode: 0x19
+ --- end of spill detected 
+ --- setting run mode: 0x1b
+ --- start of spill detected 
+ --- setting run mode: 0x19
+ --- end of spill detected 
+ --- setting run mode: 0x1b
+ --- start of spill detected 
+ --- setting run mode: 0x19
+ --- end of spill detected 
+ --- setting run mode: 0x1b
+ --- start of spill detected 
+ --- setting run mode: 0x19
+ --- end of spill detected 
+ --- setting run mode: 0x1b
+ --- start of spill detected 
+ --- setting run mode: 0x19
+ --- end of spill detected 
+ --- setting run mode: 0x1b
+ --- start of spill detected 
+ --- setting run mode: 0x19
+ --- end of spill detected 
+ --- setting run mode: 0x1b
+ --- start of spill detected 
+ --- setting run mode: 0x19
+ --- end of spill detected 
+ --- setting run mode: 0x1b
+ --- start of spill detected 
+ --- setting run mode: 0x19
+ --- end of spill detected 
+ --- setting run mode: 0x0
+ --- end of run detected 
+ --- it has been fun, so long 

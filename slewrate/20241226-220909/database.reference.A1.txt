@@ -1,0 +1,6 @@
+#channel bcrconfig opmode deltathreshold deltathreshold2 vbias directory notes
+A1 bcrconfig 2 63 63 0 /home/eic/DATA/2025-slewrate/actual/20241226-220909/subruns/20241226-220920 testpulse
+A1 config.300.25.12 1 5 20 52 /home/eic/DATA/2025-slewrate/actual/20241226-220909/subruns/20241226-220935 center
+A1 config.300.25.12 4 5 20 52 /home/eic/DATA/2025-slewrate/actual/20241226-220909/subruns/20241226-220947 center
+A1 config.300.25.12 9 5 20 52 /home/eic/DATA/2025-slewrate/actual/20241226-220909/subruns/20241226-221000 center
+A1 config.300.25.12 12 5 20 52 /home/eic/DATA/2025-slewrate/actual/20241226-220909/subruns/20241226-221011 center

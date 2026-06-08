@@ -1,0 +1,5 @@
+ --- welcome to ALCOR decoder 
+ --- opening input file: /home/eic/DATA/2025-slewrate/actual/latest/subruns/20241226-221011/raw/alcdaq.fifo_4.dat
+ --- opening output file: /home/eic/DATA/2025-slewrate/actual/latest/subruns/20241226-221011/decoded/alcdaq.fifo_4.root
+ --- integrated seconds: 1.15978
+ --- all done, so long 
