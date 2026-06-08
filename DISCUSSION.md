@@ -126,14 +126,14 @@ each row is a self-contained fix.
 | C-4 | `macros/my_test_macro_on_pPDE_meas.C:9–12` | Malformed stub (bare expressions, empty `for ()`). |
 | C-5 | `daq/keithley/stability.py:34`, `transition.py:45` | Call `ky.source_config(...)` which does not exist (only `source_measure_config`) → immediate `AttributeError`. |
 | C-6 | `daq/keithley/keithley.py:201` | `query_source_config(name)` references undefined `name` → `NameError` when `verbose=True`. |
-| C-7 | `laser/waveform/timewalk.C:1` (+ `signal.C`) | `#include "qGaus.C"` — file absent from the tree; macros won't load. Vendor `qGaus` or remove the dependency. |
+| C-7 | `laser/waveform/timewalk.C:1` (+ `signal.C`) | `#include "qGaus.C"` — file absent from the tree. **Blocked:** `timewalk.C:7` calls `qTOF(...)`, a 5-parameter signal shape that lived in the lost `qGaus.C` and is not recoverable from anything on disk. The original `qGaus.C` must be supplied. |
 | C-8 | `slewrate/macros/finetune.h:53–67` | `get_guesstimate_correction_from_pulser` uses undeclared `Tree`/`nev`/`current_hit.channel`, `push_back` on a `std::pair`, inverted `!std::find(...)!=end()` — abandoned scaffolding; finish or delete. |
 
 ### Physics-correctness (changes results)
 
 | # | File:line | Problem |
 |---|---|---|
-| P-1 | `macros/IV_plots_for_paper.C:1061`, `macros/my_test_macro_on_Tdep.C:19,81` | Uncertainty on `ln(I)` computed as `log(val)·(err/val)`; correct is `err/val`. Distorts Arrhenius-fit errors. |
+| P-1 | `macros/IV_plots_for_paper.C:1061`, `macros/my_test_macro_on_Tdep.C:19,81`, `macros/my_test_macro_on_ActEnergy.C:57` | Uncertainty on `ln(I)` computed as `log(val)·(err/val)`; correct is `err/val`. Distorts Arrhenius-fit errors. (4 sites.) |
 | P-2 | `source/database.C:328` | `substr(find("TEMP")+4, find("TEMP")+7)` — 2nd arg is a **length**, not an end index; over-reads the temperature tag. Intended length is 3. |
 | P-3 | `source/database.C:1096–1098` | RMS written to the **average** graph index `0+iSensor*2` (should be `1+…`); the average point is overwritten by the RMS. |
 | P-4 | `source/database_laser.C:518` | `bkg::` stability graph filled with `current_pPDE` instead of `current_bkg` (copy-paste) — background plot actually shows pPDE. |
@@ -171,6 +171,30 @@ each row is a self-contained fix.
 | N-5 | `readout/fine_analysis.C:288`, `analysis_example.C:86` | `chips[4]`/`chips[5]` via `operator[]` insert phantom map entries before the size check — use `count()`/`find()`. |
 | N-6 | `source/database.C:355` | Annealing-minutes parse assumes an `'h'` precedes `'m'`; pure-minutes tags compute a garbage offset via `npos`. |
 | N-7 | `readout/fine_analysis.h:434,486` | Comment `@Chiara …` is parsed by Doxygen as an unknown command (build warning). Reword to `Chiara` or `\@Chiara`. |
+
+---
+
+### Audit pass 1 — status (`dev` branch)
+
+First fix pass landed on `dev` (not yet merged to `main`):
+
+- **Fixed:** C-1, C-2 (+ its wrong include path), C-3, C-4 (stub deleted), C-5, C-6,
+  C-8 (broken function removed), and P-1 through P-6. Edits ROOT-load-tested where
+  possible (`source/`, `utils/`, `TIFPA_2023_results.C`, `Tdep`, `finetune.h` load clean).
+- **Blocked:** C-7 — the `qTOF` signal shape is lost with the original `qGaus.C`
+  (see row). Needs the source file.
+- **Held for validation:** P-7 — re-enabling the dormant offset-calibration loop is
+  not a mechanical fix (empty convergence body, side-effects); needs a check against
+  known-good calibration output before turning it on.
+- **Newly surfaced during the load-test (pre-existing, beyond the original set):**
+  - `macros/my_test_macro_on_ActEnergy.C:197–200` — C-1-class duplicate-block
+    redeclaration (`current_graph_name`/`_graph`/`_val`/`_err`) in the `_vbd` block.
+  - `macros/annealing_excursus.C:26,28,38` — further parse/undeclared-identifier
+    errors beyond C-3 (`all_graphs_data` etc.).
+  - `macros/temperature_scan.C:5,11,94` — undeclared `status_to_temperature`,
+    `get_environment_variable`, `measure_breakdown` (missing includes/symbols).
+
+  These three scratch/WIP macros need a second pass to compile fully.
 
 ---
 
