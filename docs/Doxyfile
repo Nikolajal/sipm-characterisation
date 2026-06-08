@@ -12,6 +12,7 @@ PROJECT_BRIEF          = "SiPM characterisation for ePIC — IV/DCR/gain, laser,
 # ROOT macros (.C) and headers, plus the Geant4 C++ (.cc/.hh) and the Keithley
 # DAQ Python. Archive/, Data/ and build artifacts are excluded.
 INPUT                  = README.md \
+                         DISCUSSION.md \
                          source \
                          utils \
                          macros \
