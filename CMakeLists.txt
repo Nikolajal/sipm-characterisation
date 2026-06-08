@@ -50,8 +50,7 @@ FetchContent_MakeAvailable(mist mist-hep)
 # ---------------------------------------------------------------------------
 add_library(sipm STATIC
     src/io.cxx
-    src/fit.cxx
-    src/graph.cxx)
+    src/fit.cxx)
 add_library(sipm::sipm ALIAS sipm)
 
 target_include_directories(sipm PUBLIC

@@ -198,51 +198,53 @@ First fix pass landed on `dev` (not yet merged to `main`):
 
 ---
 
-## mist bundle gaps — pre-built primitives sipm needs but mist/mist-hep lack
+## mist bundle gaps — pre-built primitives sipm needs
 
 Surfaced while transforming the core into `libsipm` (which inherits `mist` +
-`mist::hep`). These are things that **should live upstream in the mist bundle**
-so every consumer gets them; sipm currently carries a local implementation
-marked for migration. Each is a feature request against mist / mist-hep.
+`mist::hep`). The **mist v1.0.0 / mist-hep v1.0.0** release closed almost all of
+these: the generic primitives now live upstream. Legend: ✅ **done & switched**
+(landed upstream and sipm now calls it directly, local copy deleted);
+🟡 **available** (landed in v1.0.0, sipm consumer-switch still pending);
+🔴 **open** (still not upstream).
 
-### `mist::hep::fit` — fit-function factories (today: only `make_levy_tsallis`)
+### `mist::hep::fit` — fit-function factories
 
-Pre-built functions, each returning an owning `std::unique_ptr<TF1>`:
-
-| Gap | Function | Where sipm needs it | Status |
-|---|---|---|---|
-| FM-1 | `make_gauss` | gain peaks, generic peak fits | upstream marks it "to come"; sipm has `sipm::fit::make_gauss` |
-| FM-2 | `make_qgauss` (q-Gaussian: norm, mean, sigma, q, baseline) | laser amplitude / charge spectra | ported into `sipm::fit::make_qgauss` from laser-analysis |
-| FM-3 | `make_exgauss` (exponentially-modified Gaussian) | laser timing tails | ported into `sipm::fit::make_exgauss` |
-| FM-4 | `make_qtof` (5-param quasi-TOF signal shape) | `laser/waveform/timewalk.C` | **definition lost** with `qGaus.C` (see C-7); must be re-derived before it can go upstream |
-| FM-5 | `make_erf_step` (generic error-function turn-on) | breakdown turn-on | generic part belongs upstream; the full SiPM IV curve (`sipm::fit::make_iv_curve`) stays in sipm |
-| FM-6 | `make_expo` / `make_arrhenius` | activation-energy (Arrhenius) fits, IV leakage | currently raw ROOT `expo`/`TF1` strings in macros |
-| FM-7 | `make_pol1`/`make_pol2` **intercept** helpers (line/parabola intersection with error propagation) | breakdown-voltage extraction (`get_intercept_pol1_pol1`, …) | sipm `utility::get_intercept*` (buggy — audit R-3); wants a clean upstream home |
-
-### `mist::hep::graph` — has `relative_diff`, `shift_x_to_origin`, `negate_y/x`, `scale`, `swap_xy`, `to_graph_errors`; missing:
-
-| Gap | Function | Where sipm needs it |
+| Gap | Function | Status |
 |---|---|---|
-| FM-8 | `eval_with_errors` — interpolate a `TGraphErrors` at x with y-error propagation | `get_value_at_overvoltage` (everywhere). In sipm as `sipm::graph::eval_with_errors` |
-| FM-9 | `average_rms` — TProfile-based mean/RMS over scattered (x,y) | summary graphs. In sipm as `sipm::graph::average_rms` |
-| FM-10 | `power(graph, exponent)` and `offset(graph, {v,e})` with error propagation | graph arithmetic. In sipm as `sipm::graph::power` |
+| FM-1 | `make_gauss` | ✅ `mist::hep::fit::make_gauss` (v1.0.0); local `sipm::fit::make_gauss` deleted |
+| FM-2 | `make_qgauss` | ✅ `mist::hep::fit::make_qgauss`; local deleted |
+| FM-3 | `make_exgauss` | ✅ `mist::hep::fit::make_exgauss`; local deleted |
+| FM-4 | `make_qtof` (5-param quasi-TOF shape) | 🔴 **definition lost** with `qGaus.C` (see C-7); blocked upstream too (mist-hep D-06). Must be re-derived. |
+| FM-5 | `make_erf_step` (generic turn-on) | 🟡 `mist::hep::fit::make_erf_step` (v1.0.0). The SiPM IV curve (`sipm::fit::make_iv_curve`) stays local; macros using a bare turn-on can switch. |
+| FM-6 | `make_expo` / `make_arrhenius` | 🟡 `mist::hep::fit::make_expo` / `make_arrhenius` (v1.0.0); macros still use raw ROOT strings — switch pending. |
+| FM-7 | `make_pol1`/`make_pol2` **intercept** helpers (with error propagation) | 🔴 not upstream; sipm `utility::get_intercept*` (buggy — audit R-3) wants a clean upstream home. |
 
-### `mist::hep::stats` — has `quadrature_sum`, `barlow_*`, `clip_outliers_nsigma`; missing:
+### `mist::hep::graph`
 
-| Gap | Function | Where sipm needs it |
+| Gap | Function | Status |
 |---|---|---|
-| FM-11 | weighted mean + RMS reduction of a set of `{value, error}` measurements (the skim is covered by `clip_outliers_nsigma`, the reduction is not) | `database::measure_average` / `measure_average_and_rms` |
+| FM-8 | `eval_with_errors` (interpolate + propagate y-error) | ✅ `mist::hep::graph::eval_with_errors` (v1.0.0); local deleted |
+| FM-9 | `average_rms` (TProfile mean/RMS over scattered points) | ✅ `mist::hep::graph::average_rms`; local deleted |
+| FM-10 | `power(graph, exp)` / `offset(graph, {v,e})` | ✅ `mist::hep::graph::power` / `offset` (v1.0.0); local `power` deleted |
 
-### `mist` (ROOT-free) — has `logger`, `rnd`, `algo`; candidate additions:
+### `mist::hep::stats`
 
-| Gap | Function | Where sipm needs it |
+| Gap | Function | Status |
 |---|---|---|
-| FM-12 | `mist::io` CSV/TXT → column-map reader (ROOT-free) | run-database parsing. In sipm as `sipm::io` — fully generic, belongs upstream |
-| FM-13 | timestamp parser `"YYYYMMDD-HHMMSS" → time_t` | run timestamps (`utility::s_ts`) |
-| FM-14 | log-spaced binning helper | log-x histograms (`utility` make-log-bins) |
+| FM-11 | weighted mean + RMS reduction of `{value, error}` set | 🟡 `mist::hep::stats::weighted_mean_rms` (v1.0.0); `database::measure_average*` switch pending |
 
-When any of these land upstream, the corresponding `sipm::` shim becomes a thin
-re-export (or is deleted).
+### `mist` (ROOT-free)
+
+| Gap | Function | Status |
+|---|---|---|
+| FM-12 | CSV/TXT → column-map reader | 🟡 `mist::io` (v1.0.0); `sipm::io` can become a thin re-export / be dropped — switch pending |
+| FM-13 | timestamp parser `"YYYYMMDD-HHMMSS" → time_t` | 🟡 `mist::time::parse` / `to_string` (v1.0.0); `utility::s_ts` switch pending |
+| FM-14 | log-spaced binning helper | 🟡 `mist::algo::log_binning` (v1.0.0); `utility` make-log-bins switch pending |
+
+**Remaining upstream work:** only FM-4 (re-derive the lost qTOF form) and FM-7
+(intercept helpers) are genuinely missing from the bundle. Everything else has
+landed in v1.0.0; the 🟡 rows are sipm-side consumer switches (macros/utility),
+not bundle gaps.
 
 ---
 

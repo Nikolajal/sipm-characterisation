@@ -12,8 +12,10 @@
 #ifndef SIPM_SIPM_H
 #define SIPM_SIPM_H
 
-#include "sipm/io.h"    ///< text-table readers (run database input)
-#include "sipm/fit.h"   ///< fit-function factories (gauss, q-gauss, IV curve, …)
-#include "sipm/graph.h" ///< SiPM-specific TGraph helpers
+#include "sipm/io.h"  ///< text-table readers (run database input)
+#include "sipm/fit.h" ///< SiPM-specific IV-curve factory
+// Generic fit/graph helpers now live upstream — include them directly:
+//   <mist/hep/fit/functions.h>  make_gauss / make_qgauss / make_exgauss / q_exp
+//   <mist/hep/graph/algebra.h>  eval_with_errors / power / average_rms
 
 #endif // SIPM_SIPM_H
