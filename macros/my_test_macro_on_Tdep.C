@@ -16,7 +16,8 @@ void build_arrhenius_plot(std::array<TGraphErrors *, 3> target_TGraphErrors, std
       auto current_graph_name = Form("arrhenius_%s_%s", current_type.c_str(), current_sensor.c_str());
       auto iv_average_graph = database::get_average_iv_at_overvoltage(current_boards, current_sensor, current_status, {3});
       auto current_log_val = TMath::Log(iv_average_graph->GetPointY(0));
-      auto current_log_err = current_log_val * (iv_average_graph->GetErrorY(0) / iv_average_graph->GetPointY(0));
+      //  Uncertainty on ln(I) is sigma_I / I (not log(I) * sigma_I / I).
+      auto current_log_err = iv_average_graph->GetErrorY(0) / iv_average_graph->GetPointY(0);
       auto current_invT = 1. / (8.61733e-5 * std::stof(database::get_database_info(current_boards[0], current_status, "temp")));
       target_TGraphErrors[i_sensor]->SetPoint(i_point, current_invT, current_log_val);
       target_TGraphErrors[i_sensor]->SetPointError(i_point, 0, current_log_err);
@@ -78,7 +79,8 @@ void my_test_macro_on_Tdep()
         auto current_graph_name = Form("%s_%s", current_type.c_str(), current_sensor.c_str());
         auto current_graph = database::get_average_iv_at_overvoltage(current_boards, current_sensor, current_status, {3});
         auto current_val = TMath::Log(current_graph->GetPointY(0));
-        auto current_err = current_val * (current_graph->GetErrorY(0) / current_graph->GetPointY(0));
+        //  Uncertainty on ln(I) is sigma_I / I (not log(I) * sigma_I / I).
+        auto current_err = current_graph->GetErrorY(0) / current_graph->GetPointY(0);
         auto current_invT = 1. / (8.61733e-5 * std::stof(database::get_database_info(current_boards[0], current_status, "temp")));
         outputObjects._TGraphErrors[current_graph_name]->SetPoint(iBin, current_invT, current_val);
         outputObjects._TGraphErrors[current_graph_name]->SetPointError(iBin, 0, current_err);

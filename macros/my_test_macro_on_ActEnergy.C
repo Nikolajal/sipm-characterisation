@@ -54,7 +54,8 @@ void my_test_macro_on_ActEnergy_memory()
         auto current_graph_name = Form("%s_%s", current_type.c_str(), current_sensor.c_str());
         auto current_graph = database::get_average_iv_at_overvoltage(current_boards, current_sensor, current_status, {3});
         auto current_val = TMath::Log(current_graph->GetPointY(0));
-        auto current_err = current_val * (current_graph->GetErrorY(0) / current_graph->GetPointY(0));
+        //  Uncertainty on ln(I) is sigma_I / I (not log(I) * sigma_I / I).
+        auto current_err = current_graph->GetErrorY(0) / current_graph->GetPointY(0);
         auto current_invT = 1. / (8.61733e-5 * std::stof(database::get_database_info(current_boards[0], current_status, "temp")));
         outputObjects._TGraphErrors[current_graph_name]->SetPoint(iBin, current_invT, current_val);
         outputObjects._TGraphErrors[current_graph_name]->SetPointError(iBin, 0, current_err);

@@ -125,8 +125,10 @@ void temperature_scan()
             auto error_square_Vbd = 0.;
             auto error_square_Vact = 0.;
             auto error_square_Vact_VoV = 0.;
+            iTer = -1;
             for (auto current_vbd : current_vbd_array)
             {
+                iTer++;
                 error_square_Vbd += (get<0>(current_vbd_values[current_sensor].at(iTer)) - get<0>(final_vbd_values[current_sensor])) * (get<0>(current_vbd_values[current_sensor].at(iTer)) - get<0>(final_vbd_values[current_sensor]));
                 error_square_Vact += (get<0>(current_vact_values[current_sensor].at(iTer)) - get<0>(final_vact_values[current_sensor])) * (get<0>(current_vact_values[current_sensor].at(iTer)) - get<0>(final_vact_values[current_sensor]));
                 error_square_Vact_VoV += (get<0>(current_vact_VoV_values[current_sensor].at(iTer)) - get<0>(final_vact_VoV_values[current_sensor])) * (get<0>(current_vact_VoV_values[current_sensor].at(iTer)) - get<0>(final_vact_VoV_values[current_sensor]));
