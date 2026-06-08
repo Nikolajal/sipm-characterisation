@@ -31,5 +31,10 @@ Data
 data_2021/
 *.root
 
+# --- Build dirs (e.g. irradiation/ Geant4 CMake build) ---
+build/
+CMakeCache.txt
+CMakeFiles/
+
 # --- Local archive of legacy repos (preserved on disk only) ---
 Archive/

@@ -1,29 +1,45 @@
 # sipm-characterisation
 
-Unified working tree for SiPM characterisation analysis for ePIC.
-Consolidates three previously divergent repos into a single, versioned codebase.
+Unified codebase for SiPM characterisation for ePIC, consolidating the work that
+was previously scattered across several divergent repositories — one per
+measurement type — into a single, versioned tree organised by measurement.
 
 ## Layout
 
-| Path | Origin | Purpose |
+| Path | Origin repo | Measurement / purpose |
 |---|---|---|
-| `macros/`, `source/`, `utils/`, `scripts/` | `sipm4eic-2023-characterisation` (main line) | IV / DCR / gain / breakdown / threshold analysis |
-| `figures/`, `plots/`, `test/`, `test2/`, root-level `*.pdf` / `*.png` | `sipm4eic-2023-characterisation` | working plots and paper figures |
-| `slewrate/` | `2025-slewrate` | TDC calibration, laser-coincidence, slew-rate macros |
-| `salvaged_from_old_fork/` | `SiPM-characterisation` (stale fork) | `memmert_noise.C`, `finetune.h` — only files unique to the fork |
-| `Data/` | real folder (consolidated original) | input data, 4.6 GB / 351 runs (gitignored) |
-| `Archive/` | local-only | legacy `.git` dirs, fork worktree, and 24 GB `data_2021/` parked under `Archive/_heavy_data/` (gitignored) |
+| `macros/`, `source/`, `utils/`, `scripts/` | `Nikolajal/sipm4eic-2023-characterisation` | **Electrical / dark** characterisation: IV, DCR, gain, breakdown voltage, threshold scans |
+| `laser/waveform/` | `Nikolajal/sipm4eic-laser-analysis` | **Laser** characterisation: LeCroy waveform fitting, time-walk, signal analysis |
+| `laser/tgraphs/` | `Nikolajal/sipm4eic-2023-laser-characterisation` | **Laser** characterisation: TGraph/TTree pipeline (txt → graphs → tree → analysis) |
+| `readout/` | `Nikolajal/sipm4eic-analysis` | **ALCOR µreadout** decoding: fine-tune calibration, noise analysis, mini-frame |
+| `daq/` | `preghenella/sipm4eic` (`characterisation/`) | **Acquisition**: Keithley IV / forward-scan DAQ scripts (Python) + acquisition macros |
+| `irradiation/` | `sipm4all/irradSiPM` | **Irradiation**: Geant4 NIEL simulation (source, CMake, GPS macros, NIEL damage tables) |
+| `slewrate/` | `Nikolajal/2025-slewrate` | TDC calibration, laser-coincidence, slew-rate macros |
+| `legacy/` | `sipm4all/SiPM-characterisation` + older `…-characterisation` snapshot | Salvaged unique macros not in the main line (`proton_scan`, `annealing_scan`, `get_board_history`, `check_overvoltage_noise`, `temp_scan_test_fit`, `memmert_noise`, `finetune.h`) |
+| `figures/`, `plots/`, `test/`, `test2/`, root-level `*.pdf`/`*.png` | `…-characterisation` | working plots and paper figures |
+| `Data/` | consolidated original | input data, 4.6 GB / 351 runs (**gitignored**) |
+| `Archive/` | local-only | legacy material kept on disk but out of git (**gitignored**) |
 
 ## What was consolidated
 
-Three previous repos, all pre-v1 R&D, were merged here:
+All of these were pre-v1 R&D repos covering different stages of the same
+characterisation effort. Code (only) was merged into the structure above; raw
+data, build artifacts, ROOT/PDF/PNG outputs and git histories were left out of
+the tracked tree.
 
-1. **`sipm4eic-2023-characterisation`** (`Nikolajal/sipm4eic-2023-characterisation`, main line, 12 commits) — used as the base.
-2. **`SiPM-characterisation`** (`sipm4all/SiPM-characterisation`, 8 commits) — stale fork; overlapping files diverged but the main line was newer for all but a couple of utils. Only the genuinely-unique files (`memmert_noise.C`, `finetune.h`) were salvaged; the rest of the fork is preserved under `Archive/_old_gits/`.
-3. **`2025-slewrate`** (`Nikolajal/2025-slewrate`, 8 commits) — different scope, kept intact under `slewrate/`.
+- `sipm4eic-2023-characterisation` — main electrical/dark line, used as the base.
+- `sipm4eic-laser-analysis`, `sipm4eic-2023-laser-characterisation` — laser-based
+  characterisation (a different measurement of the same sensors).
+- `sipm4eic-analysis` — ALCOR µreadout decoding / fine-tune / noise.
+- `preghenella/sipm4eic` — upstream acquisition scripts (`characterisation/`).
+- `irradSiPM` — Geant4 irradiation (NIEL) simulation.
+- `2025-slewrate` — TDC / slew-rate.
+- `SiPM-characterisation` and an older `…-characterisation` snapshot — stale
+  forks; only genuinely-unique files were salvaged into `legacy/`.
 
-All three original `.git` directories were moved to `Archive/_old_gits/` so nothing is lost. They are not connected to this repo.
+The original repos' raw data and (where present) git histories remain on disk
+under `Archive/` (gitignored) and are not connected to this repo.
 
-## Remotes
+## Remote
 
-This repo has **no remote** yet by design. Decide the remote strategy (one of the three old GitHub repos, a fresh one, or sipm4all org) before pushing.
+`origin` → https://github.com/Nikolajal/sipm-characterisation (public).
