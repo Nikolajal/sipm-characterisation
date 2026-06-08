@@ -16,9 +16,12 @@ measurement type — into a single, versioned tree organised by measurement.
 | `irradiation/` | `sipm4all/irradSiPM` | **Irradiation**: Geant4 NIEL simulation (source, CMake, GPS macros, NIEL damage tables) |
 | `slewrate/` | `Nikolajal/2025-slewrate` | TDC calibration, laser-coincidence, slew-rate macros |
 | `legacy/` | `sipm4all/SiPM-characterisation` + older `…-characterisation` snapshot | Salvaged unique macros not in the main line (`proton_scan`, `annealing_scan`, `get_board_history`, `check_overvoltage_noise`, `temp_scan_test_fit`, `memmert_noise`, `finetune.h`) |
-| `figures/`, `plots/`, `test/`, `test2/`, root-level `*.pdf`/`*.png` | `…-characterisation` | working plots and paper figures |
 | `Data/` | consolidated original | input data, 4.6 GB / 351 runs (**gitignored**) |
-| `Archive/` | local-only | legacy material kept on disk but out of git (**gitignored**) |
+| `Archive/` | local-only | raw `data_2021/` irradiation dataset, kept on disk but out of git (**gitignored**) |
+
+Generated outputs (`*.pdf`, `*.png`, `*.eps`) are **gitignored** — they live on
+disk (e.g. `figures/`, `plots/`) but are regenerated from the macros, so they are
+not versioned.
 
 ## What was consolidated
 

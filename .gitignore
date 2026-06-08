@@ -31,6 +31,11 @@ Data
 data_2021/
 *.root
 
+# --- Generated output (regenerable from macros, kept on disk only) ---
+*.pdf
+*.png
+*.eps
+
 # --- Build dirs (e.g. irradiation/ Geant4 CMake build) ---
 build/
 CMakeCache.txt
