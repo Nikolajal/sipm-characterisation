@@ -325,7 +325,9 @@ namespace database
       std::string temperature = "243";
       if (data_by_field["step"].find("TEMP") != std::string::npos)
       {
-        temperature = data_by_field["step"].substr(data_by_field["step"].find("TEMP") + 4, data_by_field["step"].find("TEMP") + 7);
+        //  The temperature tag is the 3 digits following "TEMP" (the 2nd substr
+        //  argument is a *length*, not an end index).
+        temperature = data_by_field["step"].substr(data_by_field["step"].find("TEMP") + 4, 3);
       }
       database_memory[data_by_field["iv-mux-1"]][data_by_field["step"]]["temp"].push_back(temperature);
       database_memory[data_by_field["iv-mux-2"]][data_by_field["step"]]["temp"].push_back(temperature);
@@ -1095,7 +1097,7 @@ namespace database
         auto current_point = gSummaryGraphs[0 + iSensor * 2].GetN();
         time_axis ? gSummaryGraphs[0 + iSensor * 2].SetPoint(current_point, current_timestamp, average_overvoltage_values[0]) : gSummaryGraphs[0 + iSensor * 2].SetPoint(current_point, 0.5 + iStep, average_overvoltage_values[0]);
         gSummaryGraphs[0 + iSensor * 2].SetPointError(current_point, 0., average_overvoltage_values[1]);
-        time_axis ? gSummaryGraphs[0 + iSensor * 2].SetPoint(current_point, current_timestamp, average_overvoltage_valRMS[0]) : gSummaryGraphs[0 + iSensor * 2].SetPoint(current_point, 0.5 + iStep, average_overvoltage_valRMS[0]);
+        time_axis ? gSummaryGraphs[1 + iSensor * 2].SetPoint(current_point, current_timestamp, average_overvoltage_valRMS[0]) : gSummaryGraphs[1 + iSensor * 2].SetPoint(current_point, 0.5 + iStep, average_overvoltage_valRMS[0]);
         gSummaryGraphs[1 + iSensor * 2].SetPointError(current_point, 0., average_overvoltage_valRMS[1]);
         for (auto single_sensor = 0; single_sensor < 4; single_sensor++)
         {

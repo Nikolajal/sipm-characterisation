@@ -515,8 +515,8 @@ namespace database
           auto current_bkg = get_bkg_vs_vbias(current_run, "A1", "reference", current_position);
           result["pPDE::" + current_position]->SetPoint(i_pnt, current_timestamp, current_pPDE->GetPointY(2));
           result["pPDE::" + current_position]->SetPointError(i_pnt, 0, current_pPDE->GetErrorY(2));
-          result["bkg::" + current_position]->SetPoint(i_pnt, current_timestamp, current_pPDE->GetPointY(2));
-          result["bkg::" + current_position]->SetPointError(i_pnt, 0, current_pPDE->GetErrorY(2));
+          result["bkg::" + current_position]->SetPoint(i_pnt, current_timestamp, current_bkg->GetPointY(2));
+          result["bkg::" + current_position]->SetPointError(i_pnt, 0, current_bkg->GetErrorY(2));
         }
       }
       return result;

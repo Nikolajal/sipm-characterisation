@@ -89,7 +89,7 @@ namespace graphutils
     auto previous_x = 1.;
     float interpolated_y = -1.;
     float interpolated_ey = -1.;
-    for (iPnt = 1; iPnt < gTarget->GetN() - 1; iPnt++)
+    for (iPnt = 1; iPnt < gTarget->GetN(); iPnt++)
     {
       current_x = gTarget->GetPointX(iPnt);
       previous_x = gTarget->GetPointX(iPnt - 1);
@@ -98,7 +98,7 @@ namespace graphutils
         break;
       }
     }
-    if (iPnt == gTarget->GetN() - 1)
+    if (iPnt == gTarget->GetN())
     {
       return {interpolated_y, interpolated_ey};
     }
