@@ -198,6 +198,54 @@ First fix pass landed on `dev` (not yet merged to `main`):
 
 ---
 
+## mist bundle gaps — pre-built primitives sipm needs but mist/mist-hep lack
+
+Surfaced while transforming the core into `libsipm` (which inherits `mist` +
+`mist::hep`). These are things that **should live upstream in the mist bundle**
+so every consumer gets them; sipm currently carries a local implementation
+marked for migration. Each is a feature request against mist / mist-hep.
+
+### `mist::hep::fit` — fit-function factories (today: only `make_levy_tsallis`)
+
+Pre-built functions, each returning an owning `std::unique_ptr<TF1>`:
+
+| Gap | Function | Where sipm needs it | Status |
+|---|---|---|---|
+| FM-1 | `make_gauss` | gain peaks, generic peak fits | upstream marks it "to come"; sipm has `sipm::fit::make_gauss` |
+| FM-2 | `make_qgauss` (q-Gaussian: norm, mean, sigma, q, baseline) | laser amplitude / charge spectra | ported into `sipm::fit::make_qgauss` from laser-analysis |
+| FM-3 | `make_exgauss` (exponentially-modified Gaussian) | laser timing tails | ported into `sipm::fit::make_exgauss` |
+| FM-4 | `make_qtof` (5-param quasi-TOF signal shape) | `laser/waveform/timewalk.C` | **definition lost** with `qGaus.C` (see C-7); must be re-derived before it can go upstream |
+| FM-5 | `make_erf_step` (generic error-function turn-on) | breakdown turn-on | generic part belongs upstream; the full SiPM IV curve (`sipm::fit::make_iv_curve`) stays in sipm |
+| FM-6 | `make_expo` / `make_arrhenius` | activation-energy (Arrhenius) fits, IV leakage | currently raw ROOT `expo`/`TF1` strings in macros |
+| FM-7 | `make_pol1`/`make_pol2` **intercept** helpers (line/parabola intersection with error propagation) | breakdown-voltage extraction (`get_intercept_pol1_pol1`, …) | sipm `utility::get_intercept*` (buggy — audit R-3); wants a clean upstream home |
+
+### `mist::hep::graph` — has `relative_diff`, `shift_x_to_origin`, `negate_y/x`, `scale`, `swap_xy`, `to_graph_errors`; missing:
+
+| Gap | Function | Where sipm needs it |
+|---|---|---|
+| FM-8 | `eval_with_errors` — interpolate a `TGraphErrors` at x with y-error propagation | `get_value_at_overvoltage` (everywhere). In sipm as `sipm::graph::eval_with_errors` |
+| FM-9 | `average_rms` — TProfile-based mean/RMS over scattered (x,y) | summary graphs. In sipm as `sipm::graph::average_rms` |
+| FM-10 | `power(graph, exponent)` and `offset(graph, {v,e})` with error propagation | graph arithmetic. In sipm as `sipm::graph::power` |
+
+### `mist::hep::stats` — has `quadrature_sum`, `barlow_*`, `clip_outliers_nsigma`; missing:
+
+| Gap | Function | Where sipm needs it |
+|---|---|---|
+| FM-11 | weighted mean + RMS reduction of a set of `{value, error}` measurements (the skim is covered by `clip_outliers_nsigma`, the reduction is not) | `database::measure_average` / `measure_average_and_rms` |
+
+### `mist` (ROOT-free) — has `logger`, `rnd`, `algo`; candidate additions:
+
+| Gap | Function | Where sipm needs it |
+|---|---|---|
+| FM-12 | `mist::io` CSV/TXT → column-map reader (ROOT-free) | run-database parsing. In sipm as `sipm::io` — fully generic, belongs upstream |
+| FM-13 | timestamp parser `"YYYYMMDD-HHMMSS" → time_t` | run timestamps (`utility::s_ts`) |
+| FM-14 | log-spaced binning helper | log-x histograms (`utility` make-log-bins) |
+
+When any of these land upstream, the corresponding `sipm::` shim becomes a thin
+re-export (or is deleted).
+
+---
+
 ## Attention points — latent issues to be careful about
 
 - **Attention-1 — silent `./` data fallback.** `readout/analysis_utils.h:60–63`

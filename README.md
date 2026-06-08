@@ -95,8 +95,24 @@ Generated outputs (`*.pdf`, `*.png`, `*.eps`), raw `Data/` and the local
 - **Geant4 ≥ 11** and **CMake ≥ 3.16** — only for `irradiation/`.
 - **Doxygen ≥ 1.9** and **Graphviz** — only to build the documentation locally.
 
-There is no top-level build: the analysis is run as ROOT macros, and each
-component is self-contained. The only compiled component is `irradiation/`.
+The core (`source/` + `utils/`) is being transformed into a compiled C++
+library, **`libsipm`**, that inherits the [mist](https://github.com/Nikolajal/mist)
+bundle (`mist` for the logger and ROOT-free primitives, `mist::hep` for
+ROOT-backed graph/fit/stats helpers):
+
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Release   # FetchContent pulls mist + mist-hep
+cmake --build build -j
+./build/fit_example                         # example app linking libsipm
+```
+
+mist / mist-hep are pulled via `FetchContent`; for an offline build override the
+sources with `-DFETCHCONTENT_SOURCE_DIR_MIST=…` / `…_MIST-HEP=…`.
+
+Migration status: `io`, `fit` and `graph` modules are migrated and compiling;
+the run database, breakdown-voltage and IV/DCR builders are the next slice (see
+DISCUSSION.md). The other components (`laser/`, `readout/`, `daq/`,
+`irradiation/`, `slewrate/`) still run as before.
 
 ---
 

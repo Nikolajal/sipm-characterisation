@@ -46,3 +46,6 @@ Archive/
 
 # --- Doxygen build output ---
 docs/_site/
+
+# CMake build trees
+build*/
